@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- 紅色海灘民防指揮通訊演練 · 互動時序圖 · v2.0 -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>無線電通聯時序圖（互動版） · 紅色海灘（觀音）民防指揮演練</title>
+<style>
+  :root{
+    --paper:#f3f5f3; --card:#ffffff; --ink:#1a2426; --muted:#5d6a6d; --line:#d6dcda; --s:#aa6f0e;
+    --sans:system-ui,-apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --paper:#13191a; --card:#1b2324; --ink:#e7ecea; --muted:#9aa6a4; --line:#2c3636; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:40px 22px 72px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--s);margin:0 0 10px}
+  h1{font-size:clamp(26px,5vw,40px);font-weight:600;letter-spacing:-.01em;margin:0 0 8px;line-height:1.12}
+  .lead{font-size:15px;color:var(--muted);margin:0 0 26px;max-width:62ch}
+  .figure{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;overflow-x:auto}
+  .figure svg{display:block;width:100%;height:auto;min-width:560px}
+  .evt{cursor:pointer}
+  .evt rect{transition:opacity .12s}
+  .evt:hover rect, .evt:focus rect{opacity:.65}
+  .evt:focus{outline:none}
+  figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted);margin:10px 2px 0}
+
+  .ov{position:fixed;inset:0;background:rgba(18,25,26,.62);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+  .ov.open{display:flex}
+  .dlg{background:var(--card);border:1px solid var(--line);border-radius:14px;max-width:640px;width:100%;padding:18px 18px 16px;position:relative;box-shadow:0 24px 64px rgba(0,0,0,.32)}
+  .x{position:absolute;top:8px;right:12px;border:none;background:none;font-size:26px;color:var(--muted);cursor:pointer;line-height:1}
+  .x:hover{color:var(--ink)}
+  .mt{font-weight:600;font-size:17px;margin:2px 32px 12px 2px}
+  #mimg{width:100%;height:auto;border-radius:8px;display:none;border:1px solid var(--line)}
+  .ph{display:none;min-height:210px;border:1.5px dashed var(--line);border-radius:8px;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:var(--muted);font-size:14px;padding:24px}
+  .ph .phf{font-family:var(--mono);font-size:13px;color:var(--ink);background:var(--paper);padding:3px 10px;border-radius:5px}
+  .mfile{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:11px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">民防指揮演練 · 想定 v3 · 互動版</p>
+  <h1>無線電通聯時序圖</h1>
+  <p class="lead">A 隊、指揮部、官方支援、B 隊四組之間的無線電通聯,時間由上而下。<b>點擊左欄的事件圖示</b>即可彈出視窗檢視該事件示意圖（圖片可替換為自己的 PNG,見彈窗內檔名）。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 772 770" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="四組無線電通聯時序圖,左欄為可點擊的事件圖示" font-family="system-ui, -apple-system, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif">
+    <title>四組無線電通聯時序圖（互動版）</title>
+    <defs>
+    <style>.ts{font-size:12px;fill:#3d3d3a}.th{font-size:14px;font-weight:500;fill:#2c2c2a}</style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <g id="pic" stroke="#5A5A57" stroke-width="1.2"><rect x="-8" y="-6" width="16" height="12" rx="2" fill="none"/><circle cx="-3" cy="-2" r="1.6" fill="#5A5A57" stroke="none"/><path d="M-8 5 L-2 0 L1 2 L5 -2 L8 1 L8 6 L-8 6 Z" fill="#5A5A57" stroke="none" opacity="0.85"/></g>
+    </defs>
+    <rect x="0" y="0" width="772" height="770" fill="#ffffff"/>
+
+    <text class="ts" x="10" y="40" fill="#5F5E5A">事件 · 點擊放大</text>
+    <line x1="160" y1="20" x2="160" y2="728" stroke="#73726C" stroke-width="0.5" opacity="0.45"/>
+    <line x1="240" y1="66" x2="240" y2="728" stroke="#73726C" stroke-width="0.5" stroke-dasharray="4 4" opacity="0.5"/>
+    <line x1="420" y1="66" x2="420" y2="728" stroke="#73726C" stroke-width="0.5" stroke-dasharray="4 4" opacity="0.5"/>
+    <line x1="585" y1="66" x2="585" y2="728" stroke="#73726C" stroke-width="0.5" stroke-dasharray="4 4" opacity="0.5"/>
+    <line x1="730" y1="66" x2="730" y2="728" stroke="#73726C" stroke-width="0.5" stroke-dasharray="4 4" opacity="0.5"/>
+
+    <g><rect x="204" y="24" width="72" height="42" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/><text class="th" x="240" y="45" text-anchor="middle" dominant-baseline="central" fill="#712B13">A 隊</text></g>
+    <g><rect x="384" y="24" width="72" height="42" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/><text class="th" x="420" y="45" text-anchor="middle" dominant-baseline="central" fill="#085041">指揮部</text></g>
+    <g><rect x="525" y="24" width="120" height="42" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/><text class="th" x="585" y="40" text-anchor="middle" dominant-baseline="central" fill="#633806">官方支援</text><text class="ts" x="585" y="56" text-anchor="middle" dominant-baseline="central" fill="#633806">警 ‧ 消 ‧ 救</text></g>
+    <g><rect x="694" y="24" width="72" height="42" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/><text class="th" x="730" y="45" text-anchor="middle" dominant-baseline="central" fill="#0C447C">B 隊</text></g>
+
+    <g class="evt" tabindex="0" role="button" aria-label="海灘爆炸聲 事件示意" onclick="openEvt('t00')" onkeydown="kEvt(event,'t00')"><rect x="46" y="82" width="30" height="24" rx="5" fill="#E1F5EE" stroke="#117A5E" stroke-width="1"/><use href="#pic" transform="translate(61,94)"/></g>
+    <text class="ts" x="82" y="98" fill="#5F5E5A">爆炸聲</text>
+    <text class="ts" x="10" y="98" fill="#5F5E5A">T+0</text>
+    <text class="ts" x="420" y="100" text-anchor="middle" fill="#5F5E5A">村民報案 → 指揮部成立</text>
+
+    <g class="evt" tabindex="0" role="button" aria-label="海灘查證 事件示意" onclick="openEvt('t02r')" onkeydown="kEvt(event,'t02r')"><rect x="46" y="132" width="30" height="24" rx="5" fill="#FAECE7" stroke="#C0512B" stroke-width="1"/><use href="#pic" transform="translate(61,144)"/></g>
+    <text class="ts" x="82" y="148" fill="#5F5E5A">海灘查證</text>
+    <text class="ts" x="10" y="148" fill="#5F5E5A">T+2</text>
+    <text class="ts" x="330" y="141" text-anchor="middle" fill="#185FA5">前往海灘查證</text>
+    <line x1="416" y1="148" x2="244" y2="148" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text class="ts" x="575" y="167" text-anchor="middle" fill="#185FA5">村內警戒 ‧ 管制</text>
+    <line x1="424" y1="174" x2="726" y2="174" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <g class="evt" tabindex="0" role="button" aria-label="村內發現無人機 事件示意" onclick="openEvt('t02d')" onkeydown="kEvt(event,'t02d')"><rect x="46" y="196" width="30" height="24" rx="5" fill="#E6F1FB" stroke="#2E6FB0" stroke-width="1"/><use href="#pic" transform="translate(61,208)"/></g>
+    <text class="ts" x="82" y="212" fill="#5F5E5A">無人機</text>
+    <text class="ts" x="10" y="212" fill="#5F5E5A">T+2</text>
+    <text class="ts" x="575" y="211" text-anchor="middle" fill="#534AB7">SALUTE 不明無人機</text>
+    <line x1="726" y1="218" x2="424" y2="218" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <g class="evt" tabindex="0" role="button" aria-label="燃燒船與傷患 事件示意" onclick="openEvt('t08')" onkeydown="kEvt(event,'t08')"><rect x="46" y="246" width="30" height="24" rx="5" fill="#FAECE7" stroke="#C0512B" stroke-width="1"/><use href="#pic" transform="translate(61,258)"/></g>
+    <text class="ts" x="82" y="262" fill="#5F5E5A">燃燒船</text>
+    <text class="ts" x="10" y="262" fill="#5F5E5A">T+8</text>
+    <text class="ts" x="330" y="261" text-anchor="middle" fill="#C04A24">METHANE 船火+傷患</text>
+    <line x1="244" y1="268" x2="416" y2="268" stroke="#C04A24" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <g class="evt" tabindex="0" role="button" aria-label="請求支援 事件示意" onclick="openEvt('t10')" onkeydown="kEvt(event,'t10')"><rect x="46" y="296" width="30" height="24" rx="5" fill="#FAEEDA" stroke="#B07410" stroke-width="1"/><use href="#pic" transform="translate(61,308)"/></g>
+    <text class="ts" x="82" y="312" fill="#5F5E5A">請求支援</text>
+    <text class="ts" x="10" y="312" fill="#5F5E5A">T+10</text>
+    <text class="ts" x="502" y="305" text-anchor="middle" fill="#0F6E56">請求消 ‧ 救 ‧ 警</text>
+    <line x1="424" y1="312" x2="581" y2="312" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text class="ts" x="502" y="331" text-anchor="middle" fill="#5F5E5A">10分到 ‧ 定交接點</text>
+    <line x1="581" y1="338" x2="424" y2="338" stroke="#888780" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+
+    <g class="evt" tabindex="0" role="button" aria-label="第二船跡證 事件示意" onclick="openEvt('t12')" onkeydown="kEvt(event,'t12')"><rect x="46" y="360" width="30" height="24" rx="5" fill="#FAECE7" stroke="#C0512B" stroke-width="1"/><use href="#pic" transform="translate(61,372)"/></g>
+    <text class="ts" x="82" y="376" fill="#5F5E5A">第二船</text>
+    <text class="ts" x="10" y="376" fill="#5F5E5A">T+12</text>
+    <text class="ts" x="330" y="375" text-anchor="middle" fill="#534AB7">SALUTE 第二船跡證</text>
+    <line x1="244" y1="382" x2="416" y2="382" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <g class="evt" tabindex="0" role="button" aria-label="復燃與二次爆炸 事件示意" onclick="openEvt('t15')" onkeydown="kEvt(event,'t15')"><rect x="46" y="410" width="30" height="24" rx="5" fill="#FAECE7" stroke="#C0512B" stroke-width="1"/><use href="#pic" transform="translate(61,422)"/></g>
+    <text class="ts" x="82" y="426" fill="#5F5E5A">復燃 <tspan fill="#C04A24">★</tspan></text>
+    <text class="ts" x="10" y="426" fill="#5F5E5A">T+15</text>
+    <text class="ts" x="330" y="419" text-anchor="middle" fill="#C04A24">METHANE更新 復燃</text>
+    <line x1="244" y1="426" x2="416" y2="426" stroke="#C04A24" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text class="ts" x="502" y="445" text-anchor="middle" fill="#0F6E56">改安全交接點</text>
+    <line x1="424" y1="452" x2="581" y2="452" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <g class="evt" tabindex="0" role="button" aria-label="可疑接應車 事件示意" onclick="openEvt('t16')" onkeydown="kEvt(event,'t16')"><rect x="46" y="474" width="30" height="24" rx="5" fill="#E6F1FB" stroke="#2E6FB0" stroke-width="1"/><use href="#pic" transform="translate(61,486)"/></g>
+    <text class="ts" x="82" y="490" fill="#5F5E5A">接應車 <tspan fill="#C04A24">★</tspan></text>
+    <text class="ts" x="10" y="490" fill="#5F5E5A">T+16</text>
+    <text class="ts" x="575" y="489" text-anchor="middle" fill="#534AB7">SALUTE 可疑接應車</text>
+    <line x1="726" y1="496" x2="424" y2="496" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <g class="evt" tabindex="0" role="button" aria-label="支援抵達與引導 事件示意" onclick="openEvt('t18')" onkeydown="kEvt(event,'t18')"><rect x="46" y="524" width="30" height="24" rx="5" fill="#FAEEDA" stroke="#B07410" stroke-width="1"/><use href="#pic" transform="translate(61,536)"/></g>
+    <text class="ts" x="82" y="540" fill="#5F5E5A">支援抵達</text>
+    <text class="ts" x="10" y="540" fill="#5F5E5A">T+18</text>
+    <text class="ts" x="502" y="533" text-anchor="middle" fill="#5F5E5A">抵村里外圍</text>
+    <line x1="581" y1="540" x2="424" y2="540" stroke="#888780" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <text class="ts" x="412" y="557" text-anchor="middle" fill="#0F6E56">建聯 ‧ 引導消救</text>
+    <line x1="244" y1="564" x2="581" y2="564" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text class="ts" x="657" y="581" text-anchor="middle" fill="#0F6E56">建聯 ‧ 引導警察</text>
+    <line x1="726" y1="588" x2="589" y2="588" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <g class="evt" tabindex="0" role="button" aria-label="撞見操作員 事件示意" onclick="openEvt('t20')" onkeydown="kEvt(event,'t20')"><rect x="46" y="606" width="30" height="24" rx="5" fill="#E6F1FB" stroke="#2E6FB0" stroke-width="1"/><use href="#pic" transform="translate(61,618)"/></g>
+    <text class="ts" x="82" y="622" fill="#5F5E5A">操作員 <tspan fill="#C04A24">★</tspan></text>
+    <text class="ts" x="10" y="622" fill="#5F5E5A">T+20</text>
+    <text class="ts" x="575" y="615" text-anchor="middle" fill="#C04A24">緊急!操作員逼近200m</text>
+    <line x1="726" y1="622" x2="424" y2="622" stroke="#C04A24" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text class="ts" x="502" y="641" text-anchor="middle" fill="#185FA5">導引警察攔截</text>
+    <line x1="424" y1="648" x2="581" y2="648" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <g class="evt" tabindex="0" role="button" aria-label="遠方第二艘船 事件示意" onclick="openEvt('t23')" onkeydown="kEvt(event,'t23')"><rect x="46" y="670" width="30" height="24" rx="5" fill="#FAECE7" stroke="#C0512B" stroke-width="1"/><use href="#pic" transform="translate(61,682)"/></g>
+    <text class="ts" x="82" y="686" fill="#5F5E5A">第二艘船 <tspan fill="#C04A24">★</tspan></text>
+    <text class="ts" x="10" y="686" fill="#5F5E5A">T+23</text>
+    <text class="ts" x="330" y="679" text-anchor="middle" fill="#C04A24">遠方第二艘船</text>
+    <line x1="244" y1="686" x2="416" y2="686" stroke="#C04A24" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text class="ts" x="502" y="705" text-anchor="middle" fill="#0F6E56">警戒升級</text>
+    <line x1="424" y1="712" x2="581" y2="712" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <g class="evt" tabindex="0" role="button" aria-label="現場移交 事件示意" onclick="openEvt('t30')" onkeydown="kEvt(event,'t30')"><rect x="46" y="734" width="30" height="24" rx="5" fill="#FAEEDA" stroke="#B07410" stroke-width="1"/><use href="#pic" transform="translate(61,746)"/></g>
+    <text class="ts" x="82" y="750" fill="#5F5E5A">現場移交</text>
+    <text class="ts" x="10" y="750" fill="#5F5E5A">T+30</text>
+    <text class="ts" x="502" y="749" text-anchor="middle" fill="#0F6E56">現場交接簡報</text>
+    <line x1="424" y1="756" x2="581" y2="756" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+    </svg>
+    <figcaption>四組通聯時序 · 點擊左欄圖示檢視事件示意 · 想定 v3</figcaption>
+  </figure>
+
+  <!-- 彈出視窗 -->
+  <div class="ov" id="ov" onclick="if(event.target===this)closeEvt()">
+    <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt">
+      <button class="x" onclick="closeEvt()" aria-label="關閉">&times;</button>
+      <div class="mt" id="mt"></div>
+      <img id="mimg" alt="事件示意圖">
+      <div class="ph" id="mph"></div>
+      <div class="mfile" id="mfile"></div>
+    </div>
+  </div>
+
+<script>
+  var EVT={
+    t00 :{t:'T+0' ,n:'海灘爆炸聲'      ,f:'t00_blast.png'},
+    t02r:{t:'T+2' ,n:'海灘查證'        ,f:'t02_recon.png'},
+    t02d:{t:'T+2' ,n:'村內發現無人機'  ,f:'t02_drone.png'},
+    t08 :{t:'T+8' ,n:'燃燒漁船 + 傷患' ,f:'t08_boatfire.png'},
+    t10 :{t:'T+10',n:'請求支援'        ,f:'t10_support.png'},
+    t12 :{t:'T+12',n:'第二船跡證'      ,f:'t12_debris.png'},
+    t15 :{t:'T+15',n:'復燃 + 二次爆炸' ,f:'t15_reignite.png'},
+    t16 :{t:'T+16',n:'可疑接應車'      ,f:'t16_vehicle.png'},
+    t18 :{t:'T+18',n:'支援抵達 · 接應引導',f:'t18_guide.png'},
+    t20 :{t:'T+20',n:'撞見操作員'      ,f:'t20_operators.png'},
+    t23 :{t:'T+23',n:'遠方第二艘船'    ,f:'t23_farboat.png'},
+    t30 :{t:'T+30',n:'現場移交'        ,f:'t30_handover.png'}
+  };
+  function openEvt(id){
+    var e=EVT[id]; if(!e) return;
+    document.getElementById('mt').textContent = e.t + ' · ' + e.n;
+    document.getElementById('mfile').textContent = '檔名:img/' + e.f;
+    var img=document.getElementById('mimg'), ph=document.getElementById('mph');
+    img.style.display='none'; ph.style.display='none';
+    img.onload  = function(){ img.style.display='block'; ph.style.display='none'; };
+    img.onerror = function(){
+      img.style.display='none'; ph.style.display='flex';
+      ph.innerHTML = '<div>尚未放入圖片 · 待替換</div>'
+                   + '<div class="phf">img/' + e.f + '</div>'
+                   + '<div>將你的 PNG 命名為此檔名,放入 img/ 資料夾即可</div>';
+    };
+    img.src = 'img/' + e.f + '?v=' + Date.now();
+    document.getElementById('ov').classList.add('open');
+  }
+  function closeEvt(){ document.getElementById('ov').classList.remove('open'); }
+  function kEvt(ev,id){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); openEvt(id); } }
+  document.addEventListener('keydown', function(ev){ if(ev.key==='Escape') closeEvt(); });
+</script>
+
+</div>
+</body>
+</html>
