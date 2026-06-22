@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<!-- 紅色海灘民防指揮通訊演練 · 互動時序圖 · v2.0 -->
+<!-- 紅色海灘民防指揮通訊演練 · 互動時序圖 · v2.1 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>無線電通聯時序圖（互動版） · 紅色海灘（觀音）民防指揮演練</title>
@@ -34,8 +34,10 @@
   .x{position:absolute;top:8px;right:12px;border:none;background:none;font-size:26px;color:var(--muted);cursor:pointer;line-height:1}
   .x:hover{color:var(--ink)}
   .mt{font-weight:600;font-size:17px;margin:2px 32px 12px 2px}
-  #mimg{width:100%;height:auto;border-radius:8px;display:none;border:1px solid var(--line)}
-  .ph{display:none;min-height:210px;border:1.5px dashed var(--line);border-radius:8px;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:var(--muted);font-size:14px;padding:24px}
+  #mimgs{display:flex;flex-direction:column;gap:14px}
+  #mimgs img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+  .imglabel{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+  .ph{display:none;min-height:120px;border:1.5px dashed var(--line);border-radius:8px;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:var(--muted);font-size:14px;padding:24px}
   .ph .phf{font-family:var(--mono);font-size:13px;color:var(--ink);background:var(--paper);padding:3px 10px;border-radius:5px}
   .mfile{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:11px}
 </style>
@@ -94,7 +96,6 @@
     <text class="ts" x="330" y="261" text-anchor="middle" fill="#C04A24">METHANE 船火+傷患</text>
     <line x1="244" y1="268" x2="416" y2="268" stroke="#C04A24" stroke-width="1.5" marker-end="url(#arrow)"/>
 
-    <g class="evt" tabindex="0" role="button" aria-label="請求支援 事件示意" onclick="openEvt('t10')" onkeydown="kEvt(event,'t10')"><rect x="46" y="296" width="30" height="24" rx="5" fill="#FAEEDA" stroke="#B07410" stroke-width="1"/><use href="#pic" transform="translate(61,308)"/></g>
     <text class="ts" x="82" y="312" fill="#5F5E5A">請求支援</text>
     <text class="ts" x="10" y="312" fill="#5F5E5A">T+10</text>
     <text class="ts" x="502" y="305" text-anchor="middle" fill="#0F6E56">請求消 ‧ 救 ‧ 警</text>
@@ -122,7 +123,6 @@
     <text class="ts" x="575" y="489" text-anchor="middle" fill="#534AB7">SALUTE 可疑接應車</text>
     <line x1="726" y1="496" x2="424" y2="496" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arrow)"/>
 
-    <g class="evt" tabindex="0" role="button" aria-label="支援抵達與引導 事件示意" onclick="openEvt('t18')" onkeydown="kEvt(event,'t18')"><rect x="46" y="524" width="30" height="24" rx="5" fill="#FAEEDA" stroke="#B07410" stroke-width="1"/><use href="#pic" transform="translate(61,536)"/></g>
     <text class="ts" x="82" y="540" fill="#5F5E5A">支援抵達</text>
     <text class="ts" x="10" y="540" fill="#5F5E5A">T+18</text>
     <text class="ts" x="502" y="533" text-anchor="middle" fill="#5F5E5A">抵村里外圍</text>
@@ -162,41 +162,56 @@
     <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt">
       <button class="x" onclick="closeEvt()" aria-label="關閉">&times;</button>
       <div class="mt" id="mt"></div>
-      <img id="mimg" alt="事件示意圖">
-      <div class="ph" id="mph"></div>
+      <div id="mimgs"></div>
       <div class="mfile" id="mfile"></div>
     </div>
   </div>
 
 <script>
   var EVT={
-    t00 :{t:'T+0' ,n:'海灘爆炸聲'      ,f:'t00_blast.png'},
-    t02r:{t:'T+2' ,n:'海灘查證'        ,f:'t02_recon.png'},
-    t02d:{t:'T+2' ,n:'村內發現無人機'  ,f:'t02_drone.png'},
-    t08 :{t:'T+8' ,n:'燃燒漁船 + 傷患' ,f:'t08_boatfire.png'},
-    t10 :{t:'T+10',n:'請求支援'        ,f:'t10_support.png'},
-    t12 :{t:'T+12',n:'第二船跡證'      ,f:'t12_debris.png'},
-    t15 :{t:'T+15',n:'復燃 + 二次爆炸' ,f:'t15_reignite.png'},
-    t16 :{t:'T+16',n:'可疑接應車'      ,f:'t16_vehicle.png'},
-    t18 :{t:'T+18',n:'支援抵達 · 接應引導',f:'t18_guide.png'},
-    t20 :{t:'T+20',n:'撞見操作員'      ,f:'t20_operators.png'},
-    t23 :{t:'T+23',n:'遠方第二艘船'    ,f:'t23_farboat.png'},
-    t30 :{t:'T+30',n:'現場移交'        ,f:'t30_handover.png'}
+    t00 :{t:'T+0' ,n:'海灘爆炸聲'         ,f:['t00_blast_1.png','t00_blast_2.png','t00_blast_3.png']},
+    t02r:{t:'T+2' ,n:'海灘查證'           ,f:['t02_recon_1.png','t02_recon_2.png','t02_recon_3.png']},
+    t02d:{t:'T+2' ,n:'村內發現無人機'     ,f:['t02_drone_1.png','t02_drone_2.png','t02_drone_3.png']},
+    t08 :{t:'T+8' ,n:'燃燒漁船 + 傷患'   ,f:['t08_boatfire_1.png','t08_boatfire_2.png','t08_boatfire_3.png']},
+    t10 :{t:'T+10',n:'請求支援'           ,f:[]},
+    t12 :{t:'T+12',n:'第二船跡證'         ,f:['t12_debris_1.png','t12_debris_2.png','t12_debris_3.png']},
+    t15 :{t:'T+15',n:'復燃 + 二次爆炸'   ,f:['t15_reignite_1.png','t15_reignite_2.png','t15_reignite_3.png']},
+    t16 :{t:'T+16',n:'可疑接應車'         ,f:['t16_vehicle_1.png','t16_vehicle_2.png','t16_vehicle_3.png']},
+    t18 :{t:'T+18',n:'支援抵達 · 接應引導',f:[]},
+    t20 :{t:'T+20',n:'撞見操作員'         ,f:['t20_operators_1.png','t20_operators_2.png','t20_operators_3.png']},
+    t23 :{t:'T+23',n:'遠方第二艘船'       ,f:['t23_farboat_1.png','t23_farboat_2.png','t23_farboat_3.png']},
+    t30 :{t:'T+30',n:'現場移交'           ,f:['t30_handover_1.png','t30_handover_2.png','t30_handover_3.png']}
   };
   function openEvt(id){
     var e=EVT[id]; if(!e) return;
     document.getElementById('mt').textContent = e.t + ' · ' + e.n;
-    document.getElementById('mfile').textContent = '檔名:img/' + e.f;
-    var img=document.getElementById('mimg'), ph=document.getElementById('mph');
-    img.style.display='none'; ph.style.display='none';
-    img.onload  = function(){ img.style.display='block'; ph.style.display='none'; };
-    img.onerror = function(){
-      img.style.display='none'; ph.style.display='flex';
-      ph.innerHTML = '<div>尚未放入圖片 · 待替換</div>'
-                   + '<div class="phf">img/' + e.f + '</div>'
-                   + '<div>將你的 PNG 命名為此檔名,放入 img/ 資料夾即可</div>';
-    };
-    img.src = 'img/' + e.f + '?v=' + Date.now();
+    var v=Date.now(), wrap=document.getElementById('mimgs');
+    wrap.innerHTML='';
+    var filenames=[];
+    var labels=['街道地圖','地貌地圖','情境'];
+    e.f.forEach(function(fn,i){
+      filenames.push('img/'+fn);
+      var slot=document.createElement('div');
+      var lbl=document.createElement('div');
+      lbl.className='imglabel';
+      lbl.textContent=labels[i]||('圖'+(i+1));
+      slot.appendChild(lbl);
+      var img=document.createElement('img');
+      img.alt=labels[i]||'事件示意圖';
+      img.onerror=function(){
+        var ph=document.createElement('div');
+        ph.className='ph';
+        ph.style.display='flex';
+        ph.innerHTML='<div>尚未放入圖片 · 待替換</div>'
+                    +'<div class="phf">img/'+fn+'</div>'
+                    +'<div>將你的 PNG 命名為此檔名,放入 img/ 資料夾即可</div>';
+        slot.replaceChild(ph,img);
+      };
+      img.src='img/'+fn+'?v='+v;
+      slot.appendChild(img);
+      wrap.appendChild(slot);
+    });
+    document.getElementById('mfile').textContent=filenames.length?'檔名:'+filenames.join(' · '):'';
     document.getElementById('ov').classList.add('open');
   }
   function closeEvt(){ document.getElementById('ov').classList.remove('open'); }
